@@ -1,0 +1,212 @@
+[
+ {
+  "es": "atisbar",
+  "en": "to glimpse, make out",
+  "definition": "Ver algo apenas, con dificultad o de forma incompleta.",
+  "example": "Desde la loma se atisbaba el mar.",
+  "translation": "From the hill you could just make out the sea.",
+  "pron": "a-tis-BAR",
+  "register": "Cultured, journalistic",
+  "nuance": "Also figurative: atisbar una solución. More partial than ver."
+ },
+ {
+  "es": "desparpajo",
+  "en": "self-assured ease",
+  "definition": "Soltura y desenvoltura al hablar o actuar.",
+  "example": "La niña contestó con un desparpajo admirable.",
+  "translation": "The girl answered with admirable self-assurance.",
+  "pron": "des-par-PA-jo",
+  "register": "Everyday, usually positive",
+  "nuance": "Can shade into cheekiness depending on tone."
+ },
+ {
+  "es": "zaherir",
+  "en": "to wound with words",
+  "definition": "Decir algo para humillar o mortificar a alguien.",
+  "example": "No hacía falta zaherirlo delante de todos.",
+  "translation": "There was no need to humiliate him in front of everyone.",
+  "pron": "sa-e-RIR",
+  "register": "Literary, formal",
+  "nuance": "Sharper and more deliberate than ofender. Conjugates like sentir."
+ },
+ {
+  "es": "aciago",
+  "en": "fateful, ill-starred",
+  "definition": "Desdichado, de mal agüero.",
+  "example": "Recuerdan aquel día aciago.",
+  "translation": "They remember that fateful day.",
+  "pron": "a-SIA-go",
+  "register": "Literary, journalistic",
+  "nuance": "Usually describes a day, year or moment, not a person."
+ },
+ {
+  "es": "melindroso",
+  "en": "overly dainty, finicky",
+  "definition": "Que muestra delicadeza exagerada o afectada.",
+  "example": "No seas melindroso y prueba el guiso.",
+  "translation": "Don't be so finicky; try the stew.",
+  "pron": "me-lin-DRO-so",
+  "register": "Colloquial to literary, mildly critical",
+  "nuance": "Stresses the affected fuss, more than exigente."
+ },
+ {
+  "es": "desasosiego",
+  "en": "unease, restlessness",
+  "definition": "Falta de calma o tranquilidad interior.",
+  "example": "La noticia le dejó un hondo desasosiego.",
+  "translation": "The news left her deeply uneasy.",
+  "pron": "de-sa-so-SIE-go",
+  "register": "Cultured",
+  "nuance": "Vaguer and more lingering than preocupación."
+ },
+ {
+  "es": "remolón",
+  "en": "dawdler, shirker",
+  "definition": "Que evita o retrasa el trabajo.",
+  "example": "No te hagas el remolón y levántate.",
+  "translation": "Stop dawdling and get up.",
+  "pron": "rre-mo-LON",
+  "register": "Colloquial, affectionate",
+  "nuance": "Gentler than vago; about stalling in the moment."
+ },
+ {
+  "es": "escaquearse",
+  "en": "to wriggle out of",
+  "definition": "Eludir una tarea u obligación con disimulo.",
+  "example": "Siempre se escaquea de fregar.",
+  "translation": "He always weasels out of doing dishes.",
+  "pron": "es-ka-ke-AR-se",
+  "register": "Colloquial, Spain",
+  "nuance": "Implies sneaking off, often with humor."
+ },
+ {
+  "es": "empalagar",
+  "en": "to cloy",
+  "definition": "Cansar o hastiar por ser demasiado dulce.",
+  "example": "Tanta miel me empalaga.",
+  "translation": "All that honey is too sickly sweet for me.",
+  "pron": "em-pa-la-GAR",
+  "register": "Everyday",
+  "nuance": "Also for people who are overly sweet: empalagoso."
+ },
+ {
+  "es": "recabar",
+  "en": "to gather, obtain",
+  "definition": "Conseguir algo, sobre todo datos o apoyo, pidiéndolo.",
+  "example": "Están recabando firmas en el barrio.",
+  "translation": "They're gathering signatures in the neighborhood.",
+  "pron": "rre-ka-BAR",
+  "register": "Formal, journalistic",
+  "nuance": "Implies active requesting, unlike recoger."
+ },
+ {
+  "es": "soslayar",
+  "en": "to sidestep",
+  "definition": "Evitar o pasar por alto una dificultad.",
+  "example": "El informe soslaya el problema principal.",
+  "translation": "The report sidesteps the main problem.",
+  "pron": "sos-la-YAR",
+  "register": "Formal",
+  "nuance": "A deliberate dodge, not a simple oversight."
+ },
+ {
+  "es": "tiquismiquis",
+  "en": "fussy person",
+  "definition": "Persona que pone reparos por nimiedades.",
+  "example": "Es un tiquismiquis con la comida.",
+  "translation": "He's so picky about food.",
+  "pron": "ti-kis-MI-kis",
+  "register": "Colloquial, mainly Spain",
+  "nuance": "Humorous; same form for singular and plural."
+ },
+ {
+  "es": "resquemor",
+  "en": "lingering resentment",
+  "definition": "Sentimiento de rencor o amargura que no se va.",
+  "example": "Aún le queda cierto resquemor.",
+  "translation": "She still harbors some resentment.",
+  "pron": "rres-ke-MOR",
+  "register": "Cultured",
+  "nuance": "Quieter than rencor: a sting that remains."
+ },
+ {
+  "es": "ensimismado",
+  "en": "lost in thought",
+  "definition": "Absorto en los propios pensamientos.",
+  "example": "Miraba la lluvia, ensimismado.",
+  "translation": "He watched the rain, lost in thought.",
+  "pron": "en-si-mis-MA-do",
+  "register": "Neutral, literary",
+  "nuance": "From en sí mismo; more inward than distraído."
+ },
+ {
+  "es": "agasajar",
+  "en": "to lavish attention on",
+  "definition": "Tratar a alguien con muestras de afecto y regalos.",
+  "example": "Nos agasajaron con una cena espléndida.",
+  "translation": "They treated us to a splendid dinner.",
+  "pron": "a-ga-sa-JAR",
+  "register": "Formal",
+  "nuance": "About honoring a guest, not spoiling a child."
+ },
+ {
+  "es": "apapachar",
+  "en": "to cuddle, comfort",
+  "definition": "Acariciar o mimar con mucho cariño.",
+  "example": "Cuando está triste, su abuela lo apapacha.",
+  "translation": "When he's sad, his grandma cuddles him.",
+  "pron": "a-pa-pa-CHAR",
+  "register": "Colloquial, Mexico and Central America",
+  "nuance": "From Nahuatl; warmer and more comforting than abrazar."
+ },
+ {
+  "es": "chiripa",
+  "en": "fluke",
+  "definition": "Casualidad favorable.",
+  "example": "Aprobé de chiripa.",
+  "translation": "I passed by a fluke.",
+  "pron": "chi-RI-pa",
+  "register": "Colloquial",
+  "nuance": "Usually in de chiripa or por chiripa."
+ },
+ {
+  "es": "amilanarse",
+  "en": "to be daunted",
+  "definition": "Acobardarse o desanimarse.",
+  "example": "No se amilanó ante las críticas.",
+  "translation": "She wasn't daunted by the criticism.",
+  "pron": "a-mi-la-NAR-se",
+  "register": "Cultured",
+  "nuance": "From milano, a bird of prey. Often used in the negative."
+ },
+ {
+  "es": "duermevela",
+  "en": "half-sleep",
+  "definition": "Sueño ligero e interrumpido.",
+  "example": "En la duermevela oí la puerta.",
+  "translation": "Half asleep, I heard the door.",
+  "pron": "duer-me-VE-la",
+  "register": "Literary",
+  "nuance": "Names the state between sleeping and waking."
+ },
+ {
+  "es": "socarrón",
+  "en": "slyly sarcastic",
+  "definition": "Que se burla con disimulo e ironía.",
+  "example": "Respondió con una sonrisa socarrona.",
+  "translation": "He replied with a sly smile.",
+  "pron": "so-ka-RRON",
+  "register": "Neutral",
+  "nuance": "Wry and understated, less cutting than sarcástico."
+ },
+ {
+  "es": "regodearse",
+  "en": "to revel, gloat",
+  "definition": "Deleitarse con algo, a veces con malicia.",
+  "example": "Se regodea en los errores ajenos.",
+  "translation": "He revels in other people's mistakes.",
+  "pron": "rre-go-de-AR-se",
+  "register": "Cultured",
+  "nuance": "With others' misfortune it means gloating."
+ }
+]

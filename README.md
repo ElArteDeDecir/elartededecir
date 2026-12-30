@@ -1,16 +1,15 @@
-## Hi there 👋
+# Palabra del día (website)
 
-<!--
-**ElArteDeDecir/elartededecir** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Publish free with GitHub Pages
+1. Make a free account at github.com and create a new **public** repository.
+2. "Add file" > "Upload files": upload everything inside this folder (unzipped), then Commit.
+3. Settings > Pages > Source "Deploy from a branch" > branch `main`, folder `/root` > Save.
+4. After a minute or two your https address appears on that page.
 
-Here are some ideas to get you started:
+The files are plain static files, so they can move to another host unchanged.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Add to iPhone
+Open the address in Safari > Share > Add to Home Screen. It may keep separate data from the Safari tab, so take the assessment in the Home Screen version.
+
+## Update words
+Edit words.json (keep the same fields) and upload it again.

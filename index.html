@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Palabra del día</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f7f9fb;--ink:#16253d;--soft:#566580;--mark:#b0275f;--line:#d5dde8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2c;--ink:#eaf0f8;--soft:#a7b4ca;--mark:#ff8db5;--line:#2c3b56}}
+body{margin:0 auto;max-width:34rem;padding:calc(1rem + env(safe-area-inset-top)) 1.25rem 3rem;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Iowan Old Style",Palatino,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+a{color:var(--ink)}h1{font-size:clamp(2.6rem,13vw,4.2rem);line-height:1.1;margin:1.5rem 0 .25rem;color:var(--mark);overflow-wrap:anywhere}
+h2{font-size:1rem;margin:1.25rem 0 0;color:var(--soft)}p{margin:.25rem 0}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem;margin:.3rem .3rem .3rem 0}
+input[type=search],textarea{width:100%;box-sizing:border-box}li{margin:.5rem 0}
+</style></head><body>
+<nav><a href="#hoy">Hoy</a><a href="#nivel">Mi nivel</a><a href="#biblioteca">Biblioteca</a><a href="#datos">Mis datos</a></nav>
+<main id="m">Cargando…</main>
+<script>
+const KEY='palabra',$=id=>document.getElementById(id);
+const L=['Nueva','No la conozco','La reconozco','Aprendiendo','Familiar','Dominada'];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let W=[],S={status:{},fav:{},notes:{},days:{}},quiz=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('No se pudo guardar en este navegador.')}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+// One word per local date, stored so it stays fixed all day.
+function daily(){
+ const d=today();let w=W.find(x=>x.es===S.days[d]);if(w)return w;
+ const last={};Object.keys(S.days).sort().forEach(k=>last[S.days[k]]=k);
+ const key=x=>[(S.status[x.es]||0)==5?1:0,last[x.es]||'',S.status[x.es]||0].join('|');
+ w=[...W].sort((a,b)=>key(a).localeCompare(key(b)))[0];S.days[d]=w.es;save();return w}
+function entry(w){
+ const i=W.indexOf(w),row=(h,t)=>`<h2>${h}</h2><p>${esc(t)}</p>`;
+ return `<h1>${esc(w.es)}</h1><p><i>${esc(w.pron)}</i></p><p><b>${esc(w.en)}</b></p>${row('Ejemplo',w.example)}<p>${esc(w.translation)}</p>${row('Definición',w.definition)}${row('Matiz',w.nuance)}${row('Registro y región',w.register)}
+ <h2>Cuánto la domino</h2><select data-i="${i}" id="st">${L.map((l,n)=>`<option value="${n}" ${n==(S.status[w.es]||0)?'selected':''}>${l}</option>`).join('')}</select>
+ <button data-fav="${i}">${S.fav[w.es]?'★ Guardada':'☆ Guardar'}</button>
+ <h2>Mis notas y ejemplos</h2><textarea rows="3" data-note="${i}">${esc(S.notes[w.es]||'')}</textarea>`}
+const link=w=>`<li><a href="#w${W.indexOf(w)}">${esc(w.es)}</a>: ${esc(w.en)}${S.fav[w.es]?' ★':''}</li>`;
+function level(){
+ if(!quiz){return '<p>Elige el significado de cada palabra. Si no la sabes, dilo: así tu plan será más útil.</p><button id="go">Empezar</button>'}
+ if(quiz.i>=quiz.q.length)return `<p>Reconociste ${quiz.ok} de ${quiz.q.length}. Las que fallaste saldrán antes. Si usas alguna con soltura, márcala como «Familiar» o «Dominada» en su ficha.</p><a href="#hoy">Ver mi palabra</a>`;
+ const w=quiz.q[quiz.i],o=[w,...W.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ return `<p>${quiz.i+1} de ${quiz.q.length}</p><h1>${esc(w.es)}</h1>${o.map(x=>`<button data-ans="${x===w?1:0}">${esc(x.en)}</button>`).join('<br>')}<br><button data-ans="0">No la sé</button>`}
+function show(){
+ const h=location.hash.slice(1),m=$('m');
+ if(h==='nivel')m.innerHTML=level();
+ else if(h==='biblioteca')m.innerHTML=`<p>${Object.keys(S.days).length} días de estudio · ${W.filter(w=>S.status[w.es]==5).length} dominadas</p><input type="search" id="q" placeholder="Buscar palabra o significado" aria-label="Buscar"><ul id="list">${W.map(link).join('')}</ul>`;
+ else if(h==='datos')m.innerHTML='<p>Tu progreso y tus notas se guardan solo en este navegador. No hay cuentas ni rastreo propio. El servidor que aloja el sitio puede registrar visitas. Si borras los datos del navegador, se pierden: exporta una copia de vez en cuando.</p><button id="exp">Exportar copia</button><p><label>Restaurar copia: <input type="file" id="imp" accept=".json"></label></p>';
+ else if(W[h.slice(1)]&&h[0]==='w')m.innerHTML=entry(W[h.slice(1)]);
+ else m.innerHTML=entry(daily())}
+document.addEventListener('click',e=>{const t=e.target,d=t.dataset;
+ if(t.id==='go'){quiz={q:[...W].sort(()=>Math.random()-.5).slice(0,15),i:0,ok:0};show()}
+ if(d.ans){const w=quiz.q[quiz.i++];quiz.ok+=+d.ans;S.status[w.es]=+d.ans?2:1;save();show()}
+ if(d.fav){const k=W[d.fav].es;S.fav[k]=!S.fav[k];save();show()}
+ if(t.id==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='palabra-copia.json';a.click()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.note){S.notes[W[t.dataset.note].es]=t.value;save()}
+ if(t.id==='q')$('list').innerHTML=W.filter(w=>(w.es+' '+w.en).toLowerCase().includes(t.value.toLowerCase())).map(link).join('')||'<li>Sin resultados.</li>'});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='st'){S.status[W[t.dataset.i].es]=+t.value;save()}
+ if(t.id==='imp'){try{const x=JSON.parse(await t.files[0].text());
+  if(!['status','fav','notes','days'].every(k=>x[k]&&typeof x[k]==='object'))throw 0;
+  if(confirm('Esto reemplaza tus datos actuales. ¿Continuar?')){S={status:x.status,fav:x.fav,notes:x.notes,days:x.days};save();location.hash='hoy'}}
+  catch(_){alert('Ese archivo no es una copia válida.')}}});
+addEventListener('hashchange',show);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&['','#hoy'].includes(location.hash))show()});
+fetch('words.json').then(r=>r.json()).then(j=>{W=j;show()}).catch(()=>$('m').textContent='No se pudo cargar el vocabulario. Abre el sitio desde un servidor web.');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
